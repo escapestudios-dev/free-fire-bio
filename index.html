@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF Bio Lab — Premium Free Fire Bio Code Vault 2026</title>
+<meta name="description" content="Hundreds of Free Fire bio codes across 21 categories — colour tags, live profile simulator, one-tap copy. Black & white premium bio code vault.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ SPLASH SCREEN — 4 SECONDS ============ -->
+<div class="boot" id="boot">
+  <div class="boot-inner">
+    <img class="splash-logo" src="escape-studios-logo.png" alt="Escape Studio's">
+    <div class="splash-rule"></div>
+    <div class="splash-app">FF BIO LAB</div>
+    <div class="splash-company">BY <b>ESCAPE STUDIO'S</b></div>
+    <div class="boot-bar"><i id="bootFill"></i></div>
+    <div class="splash-hint">ESC · TAP TO SKIP</div>
+  </div>
+</div>
+
+<!-- ============ BACKGROUND ============ -->
+<div class="bg" aria-hidden="true">
+  <div class="grid-floor"></div>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="vignette"></div>
+</div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+      <polygon class="hex" points="50,4 92,27 92,73 50,96 8,73 8,27"/>
+      <polygon class="hex2" points="50,16 82,34 82,66 50,84 18,66 18,34"/>
+      <text x="50" y="59" text-anchor="middle">FF</text>
+    </svg>
+    <div class="brand-txt">
+      <h1 class="glitch" data-text="FF BIO LAB">FF BIO LAB</h1>
+      <p class="tag">FREE FIRE BIO CODE VAULT · <span>2026</span></p>
+    </div>
+  </div>
+  <div class="hud">
+    <div class="hud-item"><span id="statTotal">0</span><label>BIO CODES</label></div>
+    <div class="hud-item"><span id="statCopied">0</span><label>COPIED</label></div>
+    <div class="hud-item"><span id="statSaved">0</span><label>SAVED</label></div>
+  </div>
+</header>
+
+<!-- ============ PREMIUM HERO ============ -->
+<section class="hero reveal">
+  <div class="hero-badge">◆ FREE FIRE BIO CODE VAULT ◆</div>
+  <h2 class="hero-title glitch" data-text="THE BIO VAULT">THE BIO VAULT</h2>
+  <p class="hero-sub">The complete Free Fire signature collection — colour-tagged, one-tap copied, live-previewed.<br><span id="heroDesigns">598</span> handpicked designs across 21 categories.</p>
+  <div class="hero-stats">
+    <div class="hs"><b id="heroCodes">0</b><span>BIO CODES</span></div>
+    <div class="hs"><b id="heroCats">0</b><span>CATEGORIES</span></div>
+    <div class="hs"><b>2026</b><span>UPDATED</span></div>
+    <div class="hs"><b>100%</b><span>FREE</span></div>
+  </div>
+  <div class="hero-actions">
+    <button class="btn-gold" id="heroExplore">EXPLORE CODES ▾</button>
+    <button class="btn-ghost" id="heroRandom">🎲 SURPRISE ME</button>
+  </div>
+</section>
+
+<!-- ============ CONTROLS ============ -->
+<section class="controls reveal">
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
+    <input id="search" type="search" placeholder="SEARCH BIO CODES…" autocomplete="off">
+    <kbd>/</kbd>
+  </div>
+  <button class="btn-random" id="randomBtn"><span>🎲 RANDOM BIO</span></button>
+</section>
+
+<div class="chips reveal" id="chips"></div>
+
+<!-- ============ STUDIO : NAME + LIVE PREVIEW ============ -->
+<section class="studio reveal">
+  <div class="studio-panel">
+    <div class="panel-head"><span class="dot"></span> CALLSIGN INPUT <em>// live</em></div>
+    <label class="fld">
+      <span>YOUR NAME</span>
+      <input id="nameInput" type="text" maxlength="16" placeholder="TYPE YOUR NAME…" autocomplete="off">
+    </label>
+    <div class="fld">
+      <span>COLOUR OVERRIDE</span>
+      <div class="swatches" id="swatches"></div>
+    </div>
+    <p class="hint">Every <b>[HEX]</b> tag in the codes below is re-written with your colour. Set to <b>AUTO</b> to keep the original design colours.</p>
+  </div>
+
+  <div class="studio-panel preview-panel">
+    <div class="panel-head"><span class="dot"></span> PROFILE SIMULATOR <em>// signature line</em></div>
+    <div class="pf">
+      <div class="pf-top">
+        <div class="pf-avatar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        </div>
+        <div class="pf-meta">
+          <b id="pfName">YOUR NAME</b>
+          <div class="pf-row"><span>Lv. 68</span><span class="pf-tag">★ ELITE</span><span>ID: 5581&nbsp;2049</span></div>
+        </div>
+      </div>
+      <div class="pf-sig-wrap">
+        <label>SIGNATURE</label>
+        <div class="pf-sig" id="previewSig"></div>
+      </div>
+      <div class="pf-actions">
+        <button class="btn-copy big" id="previewCopy">COPY CODE</button>
+        <button class="btn-ghost" id="previewEdit">EDIT</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BIO GRID ============ -->
+<main class="grid" id="grid"></main>
+<p class="empty" id="empty" hidden>NO CODES FOUND — TRY ANOTHER SEARCH ⌁</p>
+<div class="load-wrap"><button class="load-more" id="loadMore" hidden></button></div>
+
+<!-- ============ HOW TO ============ -->
+<section class="howto reveal">
+  <h2 class="sec-title"><span>HOW TO PASTE YOUR BIO</span></h2>
+  <div class="steps">
+    <article class="step"><i>01</i><h3>Pick &amp; Copy</h3><p>Tap <b>COPY</b> on any card — the full code lands on your clipboard instantly.</p></article>
+    <article class="step"><i>02</i><h3>Open Free Fire</h3><p>Go to your <b>profile</b> → tap the pencil next to your <b>signature</b> box.</p></article>
+    <article class="step"><i>03</i><h3>Paste &amp; Save</h3><p>Long-press → <b>paste</b> → save. Keep colour tags like <b>[FF0000]</b> exactly as they are.</p></article>
+    <article class="step"><i>04</i><h3>Check From Another ID</h3><p>View your profile from a friend's ID — the brackets vanish and your bio glows in colour.</p></article>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq reveal">
+  <h2 class="sec-title"><span>TRANSMISSION LOG // FAQ</span></h2>
+  <details open>
+    <summary>How does the colour code work?</summary>
+    <p>A six-digit hex value inside square brackets sits in front of your text. Write <b>[FF3300]</b> and everything after it turns orange-red; write <b>[00FFFF]</b> and it turns cyan. A bracket keeps working until the next bracket replaces it.</p>
+  </details>
+  <details>
+    <summary>Why do other players see raw [FF0000] text?</summary>
+    <p>A bracket was broken while pasting. Copy the card again instead of typing the code by hand, then paste it in one go into the signature box.</p>
+  </details>
+  <details>
+    <summary>What is a V-Badge bio?</summary>
+    <p>A coloured Ⓥ symbol placed in front of your name — gold, green or neon — to frame your signature like the verified creators use.</p>
+  </details>
+  <details>
+    <summary>Are these bio codes free?</summary>
+    <p>Yes — every code here is free to copy, needs no login, and can be checked in your own Free Fire profile after saving. Rendering can vary with device fonts and game updates.</p>
+  </details>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-line"></div>
+  <a class="foot-ig" href="https://www.instagram.com/escapestudios.dev?hvrq=MWQxcmJ6N3B4Nmox"
+     target="_blank" rel="noopener noreferrer" aria-label="Escape Studio's on Instagram">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5.2"/>
+      <circle cx="12" cy="12" r="4.2"/>
+      <circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none"/>
+    </svg>
+  </a>
+  <p>© 2026 <b>Escape Studio's</b> @escapestudio's · All rights reserved.</p>
+  <p class="tiny">Independent fan project. Not affiliated with or endorsed by Garena. Free Fire is a trademark of Garena International.</p>
+</footer>
+
+<!-- ============ EDIT MODAL ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="Edit bio code">
+    <div class="modal-head">
+      <h3>EDIT BIO CODE</h3>
+      <button class="x" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <textarea id="modalText" spellcheck="false"></textarea>
+    <p class="modal-hint">Tags: <b>[FF0000]</b> colour · <b>[b]</b> bold · <b>[c]</b> centre · <b>NAME</b> is replaced by your callsign.</p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="modalReset">RESET</button>
+      <button class="btn-ghost" id="modalRevert">REVERT ALL EDITS</button>
+      <button class="btn-copy" id="modalSave">SAVE &amp; COPY</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastTxt">COPIED ✓</span></div>
+
+<script src="app.js"></script>
+</body>
+</html>
